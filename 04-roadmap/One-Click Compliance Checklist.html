@@ -1,0 +1,445 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>One-Click Compliance Checklist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one centered working column. Header with 3-step tracker, then the active screen. Checklist uses a sticky action bar. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --fg:#16202c; --muted:#566474; --line:#d6dce4; --dash:#9aa6b4;
+  --ink:#16202c; --on-ink:#ffffff; --accent:#0d6b73;
+  --blue:#1d57c4; --blue-bg:#eaf1fd;
+  --amber:#a05a00; --amber-bg:#fff3de;
+  --red:#bd2f22; --red-bg:#fdecea;
+  --green:#17744a; --green-bg:#e5f5ec;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e141b; --surface:#161e28; --fg:#e6ebf1; --muted:#9aa8b7; --line:#2a3542; --dash:#586676;
+    --ink:#e6ebf1; --on-ink:#0e141b; --accent:#52c4cf;
+    --blue:#7fb0ff; --blue-bg:#14233b;
+    --amber:#f2b552; --amber-bg:#33260f;
+    --red:#ff8d7e; --red-bg:#3a1a17;
+    --green:#62d29c; --green-bg:#12301f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e141b; --surface:#161e28; --fg:#e6ebf1; --muted:#9aa8b7; --line:#2a3542; --dash:#586676;
+  --ink:#e6ebf1; --on-ink:#0e141b; --accent:#52c4cf;
+  --blue:#7fb0ff; --blue-bg:#14233b;
+  --amber:#f2b552; --amber-bg:#33260f;
+  --red:#ff8d7e; --red-bg:#3a1a17;
+  --green:#62d29c; --green-bg:#12301f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:var(--font-head);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:1.65rem;line-height:1.2}
+h2{font-size:1.15rem}
+h3{font-size:.95rem}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stack{display:flex;flex-direction:column;gap:20px;padding-block:20px 40px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.mono{font-family:var(--font-mono);font-size:.88em}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-block:12px}
+.brand{display:flex;align-items:baseline;gap:10px;font-family:var(--font-head);font-weight:700;font-size:1.05rem}
+.brand span{font-weight:500;color:var(--muted);font-size:.9rem}
+.steps{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.steps li{font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.steps li.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink);font-weight:600}
+.steps li.done{color:var(--fg)}
+
+/* surfaces */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+.card-h{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.banner{border:1px solid var(--line);border-left:4px solid var(--blue);background:var(--blue-bg);border-radius:6px;padding:10px 14px}
+.banner.warn{border-left-color:var(--amber);background:var(--amber-bg)}
+.banner.err{border-left-color:var(--red);background:var(--red-bg)}
+.banner.ok{border-left-color:var(--green);background:var(--green-bg)}
+.banner strong{font-weight:600}
+.banner ul{margin:6px 0 0;padding-left:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:.85rem}
+.chip{border:1px solid var(--red);background:var(--surface);color:var(--red);border-radius:999px;padding:2px 10px;font-size:.82rem;cursor:pointer}
+
+/* buttons */
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:500;min-height:38px}
+.btn:hover{border-color:var(--dash)}
+.btn.primary{background:var(--ink);color:var(--on-ink);border-color:var(--ink);font-weight:600}
+.btn[disabled]{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* dashboard */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+.toolbar label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted)}
+select,input[type=text],input[type=number],input[type=date]{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:8px 10px;min-height:38px}
+.toolbar select{min-width:240px;width:auto}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .t{font-weight:600}
+@media (max-width:620px){.row{grid-template-columns:1fr}}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.draft{color:var(--amber);border-color:var(--amber)}
+.pill.done{color:var(--green);border-color:var(--green)}
+.checks{display:flex;flex-wrap:wrap;gap:8px 20px}
+.checks label{display:flex;gap:8px;align-items:center;font-size:.9rem;cursor:pointer}
+.checks input{width:16px;height:16px;accent-color:var(--accent)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;border-top:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.kpi{border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.kpi b{display:block;font-family:var(--font-head);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.8rem;color:var(--muted)}
+
+/* checklist */
+.ck-head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.timer{font-family:var(--font-head);font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.82rem;color:var(--muted)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--line)}
+.sw.pre{background:var(--blue-bg);border-left:3px solid var(--blue)}
+.sw.edit{background:var(--amber-bg);border-left:3px solid var(--amber)}
+.sw.empty{background:var(--surface);border:1.5px dashed var(--dash)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.field{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.prefilled{background:var(--blue-bg);border-color:var(--blue);}
+.field.edited,.field.entered{background:var(--amber-bg);border-color:var(--amber)}
+.field.empty{border:1.5px dashed var(--dash);border-left:4px solid var(--dash)}
+.field.invalid{background:var(--red-bg);border:1.5px solid var(--red);border-left:4px solid var(--red)}
+.fl{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.85rem;font-weight:600}
+.fl .req{color:var(--red)}
+.badge{font-size:.72rem;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.b-pre{color:var(--blue);border:1px solid var(--blue)}
+.b-edit{color:var(--amber);border:1px solid var(--amber)}
+.b-empty{color:var(--muted);border:1px dashed var(--dash)}
+.b-opt{color:var(--muted);border:1px solid var(--line)}
+.inp{display:flex;gap:6px;align-items:center}
+.unit{color:var(--muted);font-size:.85rem}
+.src{font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}
+.msg{font-size:.82rem;color:var(--red);font-weight:500}
+.flagbox{margin-top:2px}
+.actionbar{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+.actionbar .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-block:12px}
+.review{display:flex;gap:8px;align-items:center;font-size:.9rem;cursor:pointer}
+.review input{width:18px;height:18px;accent-color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* confirmation */
+.bigtime{font-family:var(--font-head);font-size:3rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.cmp{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+.bar{position:relative;height:10px;border-radius:5px;background:var(--line);margin-top:10px;max-width:520px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--accent)}
+.bar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--fg)}
+@media (prefers-reduced-motion:no-preference){.field{transition:background .15s,border-color .15s}}
+</style>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const {useState,useEffect,useRef}=React;
+const h=React.createElement;
+const BASELINE_MIN=14.6, TARGET_MIN=8;
+const SYNC='synced 05:40 today';
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+const YN=['Yes','No'];
+
+/* ---------- mock records (no external calls) ---------- */
+const SECTIONS=[
+ {id:'vehicle',title:'Vehicle',fields:[
+  {k:'vehicleId',label:'Vehicle ID',type:'text',req:1,src:'Fleet registry'},
+  {k:'plate',label:'Plate number',type:'text',req:1,src:'Fleet registry'},
+  {k:'odometer',label:'Odometer',type:'number',unit:'mi',req:1,src:'Fleet registry'},
+  {k:'lastInspection',label:'Last inspection date',type:'date',req:1,src:'Fleet registry'},
+  {k:'insurance',label:'Insurance certificate on file',type:'select',opts:YN,req:1,src:'Insurance records'}]},
+ {id:'driver',title:'Driver',fields:[
+  {k:'driver',label:'Driver name',type:'text',req:1,src:'Driver records'},
+  {k:'licenseClass',label:'License class',type:'select',opts:['CDL-A','CDL-B','Class C'],req:1,src:'Driver records'},
+  {k:'licenseExpiry',label:'License expiry',type:'date',req:1,src:'Driver records'},
+  {k:'hos',label:'Hours of service remaining',type:'number',unit:'h',req:1,src:'ELD log'}]},
+ {id:'load',title:'Route and load',fields:[
+  {k:'routeId',label:'Route ID',type:'text',req:1,src:'Dispatch plan'},
+  {k:'cargo',label:'Cargo type',type:'select',opts:['General freight','Refrigerated','Fragile','Hazardous materials'],req:1,src:'Dispatch plan'},
+  {k:'weight',label:'Gross weight',type:'number',unit:'lb',req:1,src:'Dispatch plan'},
+  {k:'placards',label:'Hazmat placards displayed',type:'select',opts:['Yes','No','Not applicable'],req:1,src:'Dispatch plan'}]},
+ {id:'attest',title:'Coordinator confirmations',fields:[
+  {k:'preTrip',label:'Pre-trip inspection completed',type:'select',opts:YN,req:1,src:'Inspection app'},
+  {k:'loadSecured',label:'Load securement confirmed',type:'select',opts:YN,req:1,src:'Coordinator'},
+  {k:'fitForDuty',label:'Driver fit for duty',type:'select',opts:YN,req:1,src:'Coordinator'},
+  {k:'notes',label:'Notes',type:'text',req:0,src:'Coordinator'}]}
+];
+const ALL=SECTIONS.flatMap(s=>s.fields);
+const KEYS=['vehicleId','plate','odometer','lastInspection','insurance','driver','licenseClass','licenseExpiry','hos','routeId','cargo','weight','placards','preTrip'];
+/* null = no confirmed record, so the field stays blank */
+const P=a=>{const o={};KEYS.forEach((k,i)=>{if(a[i]!=null)o[k]=String(a[i]);});return o;};
+
+const ACCOUNTS=[
+ {id:'ng',name:'Northgate Freight',pilot:true},
+ {id:'hl',name:'Harbor Lane Logistics',pilot:true},
+ {id:'cv',name:'Cedar Valley Couriers',pilot:true},
+ {id:'sp',name:'Summit Parcel Co.',pilot:false}
+];
+const CHECKS=[
+ {id:'c1',acct:'ng',title:'Route NG-204 pre-dispatch check',meta:'VAN-1187 · Maria Okafor · dispatch 06:30',
+  pre:P(['VAN-1187','7KLM294',48213,'2026-11-12','Yes','Maria Okafor','CDL-B','2028-03-19',null,'NG-204','General freight',12400,null,'Yes'])},
+ {id:'c2',acct:'ng',title:'Route NG-311 pre-dispatch check',meta:'TRK-0452 · Dev Patel · dispatch 07:15',
+  pre:P(['TRK-0452','4TRX881',null,'2026-11-03','Yes','Dev Patel','CDL-A',null,7.0,'NG-311','Refrigerated',21800,'Not applicable',null])},
+ {id:'c3',acct:'hl',title:'Route HL-102 pre-dispatch check',meta:'VAN-2290 · Sofia Marquez · dispatch 06:45',
+  pre:P(['VAN-2290','2HLB507',31877,'2026-11-18','Yes','Sofia Marquez','Class C','2027-09-02',10.5,'HL-102','Fragile',null,'Not applicable','Yes'])},
+ {id:'c4',acct:'hl',title:'Route HL-118 pre-dispatch check',meta:'TRK-2317 · Jamal Brooks · dispatch 08:00',
+  pre:P(['TRK-2317','9QWD310',102440,'2026-10-29',null,'Jamal Brooks','CDL-A','2027-06-11',8.0,'HL-118','Hazardous materials',18950,null,'Yes'])},
+ {id:'c5',acct:'cv',title:'Route CV-07 pre-dispatch check',meta:'VAN-3305 · Elena Novak · dispatch 06:00',
+  pre:P(['VAN-3305','5CVN742',22190,'2026-11-20','Yes','Elena Novak','Class C','2029-01-25',11.0,'CV-07','General freight',6200,'Not applicable','Yes'])},
+ {id:'c6',acct:'cv',title:'Route CV-12 pre-dispatch check',meta:'TRK-3341 · Tom Nguyen · dispatch 09:30',
+  pre:P(['TRK-3341','8CVT119',76005,null,'Yes','Tom Nguyen','CDL-B','2027-12-14',6.5,'CV-12','Refrigerated',14300,'Not applicable',null])},
+ {id:'c7',acct:'sp',title:'Route SP-55 pre-dispatch check',meta:'VAN-4410 · Priya Raman · dispatch 07:00',
+  pre:P(['VAN-4410','3SPK630',18420,'2026-11-09','Yes','Priya Raman','Class C','2028-08-30',9.0,'SP-55','General freight',5400,'Not applicable','Yes'])},
+ {id:'c8',acct:'sp',title:'Route SP-61 pre-dispatch check',meta:'TRK-4452 · Luis Ortega · dispatch 08:30',
+  pre:P(['TRK-4452','6SPL258',91310,'2026-11-01','Yes','Luis Ortega','CDL-A','2027-04-07',7.5,'SP-61','Fragile',16800,'Not applicable',null])}
+];
+
+/* ---------- shared header ---------- */
+function Header({screen}){
+  const order=['dashboard','checklist','confirm'];
+  const names={dashboard:'1 Dashboard',checklist:'2 Checklist',confirm:'3 Confirmation'};
+  const idx=order.indexOf(screen);
+  return h('header',{className:'top'},h('div',{className:'wrap'},
+    h('div',{className:'brand'},'RouteLogic',h('span',null,'Compliance · Velocity pilot prototype')),
+    h('ol',{className:'steps','aria-label':'Prototype screens'},order.map((s,i)=>
+      h('li',{key:s,className:i===idx?'on':(i<idx?'done':''),'aria-current':i===idx?'step':undefined},names[s])))));
+}
+
+/* ---------- screen 1: dashboard ---------- */
+function Dashboard({acctId,setAcctId,flags,setFlags,drafts,completed,log,onOpen}){
+  const acct=ACCOUNTS.find(a=>a.id===acctId);
+  const enabled=acct.pilot&&!flags.disabled;
+  const checks=CHECKS.filter(c=>c.acct===acctId);
+  const avg=m=>{const r=log.filter(x=>x.mode===m);return r.length?fmt(r.reduce((a,b)=>a+b.secs,0)/r.length):'–';};
+  const banner=enabled
+    ?h('div',{className:'banner'},h('strong',null,'Pilot active. '),'Checklists open pre-filled from existing records. You review every field and submit yourself.')
+    :h('div',{className:'banner warn'},h('strong',null,acct.pilot?'One-click checklist is switched off. ':acct.name+' is outside the 3-account pilot. '),'Checks use the existing compliance process: a blank checklist with manual entry.');
+  const done=log.length;
+  return h('div',{className:'stack'},
+    h('div',{className:'toolbar'},
+      h('div',null,h('h1',null,'Today’s compliance checks'),h('p',{className:'muted small'},'Monday, 30 November 2026')),
+      h('label',null,'Account',h('select',{id:'acct',value:acctId,onChange:e=>setAcctId(e.target.value)},
+        ACCOUNTS.map(a=>h('option',{key:a.id,value:a.id},a.name+(a.pilot?' (pilot)':' (not in pilot)')))))),
+    banner,
+    h('section',{className:'card','aria-label':'Checks'},
+      h('div',{className:'card-h'},h('h2',null,'Daily pre-dispatch checks'),h('span',{className:'muted small'},checks.length+' for '+acct.name)),
+      h('div',{className:'rows'},checks.map(c=>{
+        const d=drafts[c.id], r=completed[c.id];
+        const pill=r?h('span',{className:'pill done'},'Submitted · '+fmt(r.secs)):d?h('span',{className:'pill draft'},'Draft saved'):h('span',{className:'pill'},'Not started');
+        const label=d?'Resume draft':r?'Run again':(enabled?'Open pre-filled checklist':'Open standard checklist');
+        return h('div',{className:'row',key:c.id},
+          h('div',null,h('div',{className:'t'},c.title),h('div',{className:'muted small'},c.meta)),
+          pill,
+          h('button',{className:'btn primary',onClick:()=>onOpen(c,enabled?'prefilled':'standard')},label));
+      }))),
+    h('section',{className:'card','aria-label':'Pilot session metrics'},
+      h('div',{className:'card-h'},h('h2',null,'Pilot session metrics'),h('span',{className:'muted small'},'This browser session only')),
+      h('div',{className:'kpis'},
+        h('div',{className:'kpi'},h('b',null,'14:36'),h('span',null,'Baseline (14.6 min)')),
+        h('div',{className:'kpi'},h('b',null,'8:00'),h('span',null,'Target (8 min or less)')),
+        h('div',{className:'kpi'},h('b',null,avg('prefilled')),h('span',null,'Avg time, pre-filled path')),
+        h('div',{className:'kpi'},h('b',null,avg('standard')),h('span',null,'Avg time, standard path')),
+        h('div',{className:'kpi'},h('b',null,done+' of '+done),h('span',null,'Submissions that passed validation')),
+        h('div',{className:'kpi'},h('b',null,log.reduce((a,b)=>a+b.blocks,0)),h('span',null,'Incomplete submissions blocked'))),
+      log.length?h('div',{className:'tablewrap'},h('table',null,
+        h('thead',null,h('tr',null,['Check','Path','Time','Kept','Corrected','Entered','Flagged','Blocked'].map(t=>h('th',{key:t},t)))),
+        h('tbody',null,log.map((x,i)=>h('tr',{key:i},
+          h('td',null,x.title),h('td',null,x.mode==='prefilled'?'Pre-filled':'Standard'),h('td',{className:'num'},fmt(x.secs)),
+          h('td',{className:'num'},x.kept),h('td',{className:'num'},x.corrected),h('td',{className:'num'},x.entered),h('td',{className:'num'},x.flagged),h('td',{className:'num'},x.blocks))))))
+        :h('p',{className:'muted small'},'No submissions yet. Open a check, complete it and submit to see time, corrections and blocked attempts here.'),
+      h('p',{className:'muted small',style:{marginTop:10}},'Timings come from your clicks on mock records. They do not show real time savings or verify compliance.')),
+    h('section',{className:'card','aria-label':'Prototype controls'},
+      h('div',{className:'card-h'},h('h2',null,'Prototype controls'),h('span',{className:'muted small'},'For testing edge cases')),
+      h('div',{className:'checks'},
+        h('label',null,h('input',{type:'checkbox',id:'dis',checked:flags.disabled,onChange:e=>setFlags(f=>({...f,disabled:e.target.checked}))}),'Switch the one-click feature off (fallback to existing process)'),
+        h('label',null,h('input',{type:'checkbox',id:'fail',checked:flags.failNext,onChange:e=>setFlags(f=>({...f,failNext:e.target.checked}))}),'Fail the next submission (tests error and retry)'))));
+}
+
+/* ---------- field ---------- */
+function Field({f,v,st,original,attempted,flag,disabled,onChange,onRestore,onFlag,onNote}){
+  const id='f-'+f.k;
+  const miss=attempted&&f.req&&st==='empty';
+  const badge=st==='prefilled'?['Pre-filled','b-pre']:st==='edited'?['Edited','b-edit']:st==='entered'?['Entered','b-edit']:f.req?['Needs entry','b-empty']:['Optional','b-opt'];
+  let input;
+  if(f.type==='select'){
+    input=h('select',{id,value:v||'',disabled,'aria-invalid':miss||undefined,onChange:e=>onChange(e.target.value)},
+      h('option',{value:''},'Select…'),f.opts.map(o=>h('option',{key:o,value:o},o)));
+  }else{
+    input=h('div',{className:'inp'},
+      h('input',{id,type:f.type,value:v||'',disabled,inputMode:f.type==='number'?'decimal':undefined,step:f.type==='number'?'any':undefined,'aria-invalid':miss||undefined,onChange:e=>onChange(e.target.value)}),
+      f.unit?h('span',{className:'unit'},f.unit):null);
+  }
+  const hasOrig=original!==undefined;
+  return h('div',{className:'field '+(miss?'invalid':st)},
+    h('div',{className:'fl'},h('label',{htmlFor:id},f.label,f.req?h('span',{className:'req','aria-hidden':'true'},' *'):null),h('span',{className:'badge '+badge[1]},badge[0])),
+    input,
+    miss?h('div',{className:'msg',role:'alert'},'Required. Enter a value before submitting.'):null,
+    hasOrig?h('div',{className:'src'},
+      h('span',null,'Source: '+f.src+' · '+SYNC),
+      st==='edited'||st==='empty'?h('span',null,'Pre-filled value: ',h('span',{className:'mono'},original)):null,
+      st!=='prefilled'?h('button',{type:'button',className:'linkbtn',disabled,onClick:onRestore},'Restore'):null,
+      h('button',{type:'button',className:'linkbtn',disabled,onClick:onFlag,'aria-pressed':!!(flag&&flag.on)},flag&&flag.on?'Flagged as incorrect (undo)':'Flag as incorrect')):
+    (st==='empty'&&f.req?h('div',{className:'src'},'No confirmed record. Enter this manually.'):null),
+    flag&&flag.on?h('input',{type:'text',className:'flagbox','aria-label':'Optional note on '+f.label,placeholder:'Optional note: what is wrong?',value:flag.note||'',disabled,onChange:e=>onNote(e.target.value)}):null);
+}
+
+/* ---------- screen 2: checklist ---------- */
+function Checklist({check,mode,draft,flags,onBack,onDraft,onDone,onConsumeFail}){
+  const original=mode==='prefilled'?check.pre:{};
+  const [values,setValues]=useState(draft?draft.values:{...original});
+  const [flagged,setFlagged]=useState(draft?draft.flagged:{});
+  const [attempted,setAttempted]=useState(false);
+  const [reviewed,setReviewed]=useState(false);
+  const [needReview,setNeedReview]=useState(false);
+  const [blocks,setBlocks]=useState(draft?draft.blocks:0);
+  const [busy,setBusy]=useState(false);
+  const [err,setErr]=useState(false);
+  const [saved,setSaved]=useState(false);
+  const startRef=useRef(Date.now()-(draft?draft.elapsed:0)*1000);
+  const doneRef=useRef(false);
+  const [now,setNow]=useState(Date.now());
+  useEffect(()=>{const t=setInterval(()=>{if(!doneRef.current)setNow(Date.now());},1000);return()=>clearInterval(t);},[]);
+  const elapsed=(now-startRef.current)/1000;
+
+  const statusOf=(k,vals)=>{const v=(vals||values)[k];const o=original[k];
+    if(v==null||String(v).trim()==='')return 'empty';
+    if(o===undefined)return 'entered';
+    return v===o?'prefilled':'edited';};
+  const sts=ALL.map(f=>statusOf(f.k));
+  const count=s=>sts.filter(x=>x===s).length;
+  const missing=ALL.filter(f=>f.req&&statusOf(f.k)==='empty');
+
+  const change=(k,v)=>{setValues(p=>({...p,[k]:v}));setReviewed(false);setNeedReview(false);setSaved(false);setErr(false);};
+  const focusField=k=>{const el=document.getElementById('f-'+k);if(el){el.scrollIntoView({block:'center'});el.focus();}};
+
+  const submit=()=>{
+    setSaved(false);
+    setAttempted(true);
+    if(missing.length){setBlocks(b=>b+1);setNeedReview(false);setTimeout(()=>focusField(missing[0].k),0);return;}
+    if(!reviewed){setNeedReview(true);return;}
+    setBusy(true);setErr(false);
+    setTimeout(()=>{
+      if(flags.failNext){onConsumeFail();setBusy(false);setErr(true);return;}
+      doneRef.current=true;
+      const secs=(Date.now()-startRef.current)/1000;
+      const st=ALL.map(f=>statusOf(f.k));
+      const c=s=>st.filter(x=>x===s).length;
+      onDone({checkId:check.id,title:check.title,mode,secs,kept:c('prefilled'),corrected:c('edited'),entered:c('entered'),blocks,
+        flagged:Object.values(flagged).filter(x=>x.on).length,ref:'CC-20261130-'+String(Math.floor(Math.random()*900)+100)});
+    },900);
+  };
+  const saveDraft=()=>{onDraft({values,flagged,blocks,elapsed});setSaved(true);};
+
+  const modeNote=mode==='prefilled'
+    ?'Fields are filled from confirmed records where one exists. Blank fields have no confirmed record and need manual entry.'
+    :'Standard process: nothing is pre-filled. Enter every required field manually.';
+  return h('div',null,
+    h('div',{className:'wrap'},h('div',{className:'stack',style:{paddingBottom:24}},
+      h('div',{className:'ck-head'},
+        h('div',null,h('button',{className:'linkbtn',onClick:onBack,disabled:busy},'← Back to dashboard'),
+          h('h1',{style:{marginTop:6}},check.title),h('p',{className:'muted small'},check.meta)),
+        h('div',{style:{textAlign:'right'}},h('div',{className:'timer','aria-label':'Elapsed time'},fmt(elapsed)),h('div',{className:'muted small'},'elapsed'))),
+      h('div',{className:'banner'+(mode==='prefilled'?'':' warn')},h('strong',null,mode==='prefilled'?'Pre-filled checklist. ':'Standard checklist. '),modeNote),
+      h('div',{className:'legend'},
+        h('span',null,h('i',{className:'sw pre'}),'Pre-filled ('+count('prefilled')+')'),
+        h('span',null,h('i',{className:'sw edit'}),'Edited or entered by you ('+(count('edited')+count('entered'))+')'),
+        h('span',null,h('i',{className:'sw empty'}),'Empty ('+count('empty')+')'),
+        h('span',null,'* required')),
+      attempted&&missing.length?h('div',{className:'banner err',role:'alert'},
+        h('strong',null,'Submission blocked. '+missing.length+' required '+(missing.length===1?'field is':'fields are')+' empty.'),
+        h('ul',null,missing.map(f=>h('li',{key:f.k},h('button',{type:'button',className:'chip',onClick:()=>focusField(f.k)},f.label))))):null,
+      needReview?h('div',{className:'banner err',role:'alert'},h('strong',null,'Confirm your review. '),'Tick the box at the bottom to confirm you reviewed every field. Nothing is submitted automatically.'):null,
+      err?h('div',{className:'banner err',role:'alert'},h('strong',null,'Submission failed. '),'The simulated save did not go through. Your entries are kept. Select Submit to try again.'):null,
+      saved?h('div',{className:'banner ok',role:'status'},'Draft saved. You can resume it from the dashboard.'):null,
+      SECTIONS.map(s=>h('section',{key:s.id,'aria-label':s.title},
+        h('h2',{style:{marginBottom:10}},s.title),
+        h('div',{className:'grid'},s.fields.map(f=>h(Field,{key:f.k,f,v:values[f.k],st:statusOf(f.k),original:original[f.k],attempted,flag:flagged[f.k],disabled:busy,
+          onChange:v=>change(f.k,v),onRestore:()=>change(f.k,original[f.k]===undefined?'':original[f.k]),
+          onFlag:()=>setFlagged(p=>({...p,[f.k]:{...(p[f.k]||{}),on:!(p[f.k]&&p[f.k].on)}})),
+          onNote:t=>setFlagged(p=>({...p,[f.k]:{...p[f.k],note:t}}))}))))))),
+    h('div',{className:'actionbar'},h('div',{className:'wrap'},
+      h('label',{className:'review'},h('input',{type:'checkbox',id:'reviewed',checked:reviewed,disabled:busy,onChange:e=>{setReviewed(e.target.checked);setNeedReview(false);}}),
+        'I reviewed every field on this checklist'),
+      h('div',{className:'btns'},
+        h('button',{className:'btn',onClick:saveDraft,disabled:busy},'Save draft'),
+        h('button',{className:'btn primary',onClick:submit,disabled:busy},busy?'Submitting…':err?'Retry submit':'Submit checklist')))));
+}
+
+/* ---------- screen 3: confirmation ---------- */
+function Confirm({result,onBack}){
+  const mins=result.secs/60;
+  const pct=Math.min(100,(mins/BASELINE_MIN)*100), tpct=(TARGET_MIN/BASELINE_MIN)*100;
+  return h('div',{className:'stack'},
+    h('div',{className:'banner ok',role:'status'},h('strong',null,'Checklist submitted and saved. '),'Reference ',h('span',{className:'mono'},result.ref),'. Saved through the existing submission flow (simulated).'),
+    h('div',null,h('h1',null,result.title),h('p',{className:'muted small'},'Completion status: Completed by coordinator')),
+    h('section',{className:'card'},
+      h('div',{className:'card-h'},h('h2',null,'Elapsed time')),
+      h('div',{className:'cmp'},h('div',{className:'bigtime'},fmt(result.secs)),
+        h('div',{className:'muted small'},'Baseline 14:36 (14.6 min) · target 8:00 or less')),
+      h('div',{className:'bar','aria-hidden':'true'},h('i',{style:{width:pct+'%'}}),h('em',{style:{left:tpct+'%'},title:'8 minute target'})),
+      h('p',{className:'muted small',style:{marginTop:10}},'This is one prototype run on mock records. It does not show real time savings.')),
+    h('section',{className:'card'},
+      h('div',{className:'card-h'},h('h2',null,'What was recorded')),
+      h('div',{className:'kpis',style:{marginBottom:0}},
+        h('div',{className:'kpi'},h('b',null,result.mode==='prefilled'?'Pre-filled':'Standard'),h('span',null,'Path used')),
+        h('div',{className:'kpi'},h('b',null,result.kept),h('span',null,'Pre-filled values kept')),
+        h('div',{className:'kpi'},h('b',null,result.corrected),h('span',null,'Pre-filled values corrected')),
+        h('div',{className:'kpi'},h('b',null,result.entered),h('span',null,'Fields entered manually')),
+        h('div',{className:'kpi'},h('b',null,result.flagged),h('span',null,'Values flagged incorrect')),
+        h('div',{className:'kpi'},h('b',null,result.blocks),h('span',null,'Blocked submission attempts')))),
+    h('p',{className:'muted small'},'Values are saved as the coordinator entered or confirmed them. RouteLogic has not verified them and has not made a compliance decision.'),
+    h('div',null,h('button',{className:'btn primary',onClick:onBack},'Back to dashboard')));
+}
+
+/* ---------- app ---------- */
+function App(){
+  const [screen,setScreen]=useState('dashboard');
+  const [acctId,setAcctId]=useState('ng');
+  const [flags,setFlags]=useState({disabled:false,failNext:false});
+  const [drafts,setDrafts]=useState({});
+  const [completed,setCompleted]=useState({});
+  const [log,setLog]=useState([]);
+  const [session,setSession]=useState(null);
+  const [result,setResult]=useState(null);
+  useEffect(()=>{window.scrollTo(0,0);},[screen]);
+
+  const open=(check,mode)=>{setSession({check,mode,draft:drafts[check.id]||null,key:Date.now()});setScreen('checklist');};
+  const done=r=>{
+    setCompleted(c=>({...c,[r.checkId]:r}));
+    setDrafts(d=>{const n={...d};delete n[r.checkId];return n;});
+    setLog(l=>[...l,r]);setResult(r);setScreen('confirm');
+  };
+  let body;
+  if(screen==='checklist'&&session){
+    body=h(Checklist,{key:session.key,check:session.check,mode:session.mode,draft:session.draft,flags,
+      onBack:()=>setScreen('dashboard'),
+      onDraft:d=>setDrafts(p=>({...p,[session.check.id]:d})),
+      onDone:done,onConsumeFail:()=>setFlags(f=>({...f,failNext:false}))});
+  }else if(screen==='confirm'&&result){
+    body=h('div',{className:'wrap'},h(Confirm,{result,onBack:()=>setScreen('dashboard')}));
+  }else{
+    body=h('div',{className:'wrap'},h(Dashboard,{acctId,setAcctId,flags,setFlags,drafts,completed,log,onOpen:open}));
+  }
+  return h('div',null,h(Header,{screen}),body);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+
+</body></html>
